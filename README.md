@@ -1,10 +1,7 @@
 # Assignment 03: GitHub Process and the Composite Pattern
 
 **Group Members:** (name - x500)
- * (Member 1)
- * (Member 2)
- * (Member 3)
-
+  * Yixin Wang - wan03358
 ## Goal
 
 The goal of this lab is to practice following the GitHub Flow process described in class to implement a simple Computer Aided Design (CAD) application.  **For this assignment, you are encouraged to work together with 2 or 3 other classmates.  Each person must follow the GitHub Flow process to get full credit. You may work individually on this assignment if you prefer, but you still need to follow the process.**
