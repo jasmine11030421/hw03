@@ -4,68 +4,88 @@ import java.util.HashMap;
 public class ModelPart {
     private String name;
     private ArrayList<ModelPart> children = new ArrayList<ModelPart>();
+    private HashMap<String, String> properties = new HashMap<String, String>();
 
     public ModelPart(String name) {
-        // TODO: Initialize the Model Part by setting the name.
+        this.name = name;
     }
 
     public void setName(String name) {
-        // TODO: Set the name of the Model Part
+        this.name = name;
     }
 
     public String getName() {
-        // TODO: return the name of the part
-        return "";
+        return name;
     }
 
     public void addChild(ModelPart part) {
-        // TODO: Add the child to a list of ModelPart children
+        children.add(part);
     }
 
     public ModelPart getPart(String name) {
-        // TODO: Search through the children and return the part that
-        //       matches the part name.  If it is not found, return null
-        return new ModelPart("");
+        for (ModelPart child : children) {
+            if (child.getName().equals(name)) {
+                return child;
+            }
+        }
+        return null;
     }
 
     public String toJSON() {
-        // TODO: Return a string in JSON format, which looks like the following:
-        //       {"name": "<part name>", "<prop1 key>": "<prop1 value>"", "<prop2 key>": "<prop2 value>", "children": [{...},{...},...]}
-        //       * You will need to concatonate the string together and return it.
-        //       * You will need to loop through the properties and add it to the string
-        //       * You will need to loop through the children and call toJSON for each child to get these values.
-        //         (This is the composite pattern)
-        //       * The name is done for you.
+        String json = "{\"name\":\"" + escapeJSON(getName()) + "\"";
 
-        String json = "{\"name\": \"" + getName() + "\"";
-
-        // TODO: add properties
-
-        if (children.size() > 0) {
-            json += ", \"children\":[";
-
-            // TODO: add children
-
-            json += "]";
-
+        for (String key : properties.keySet()) {
+            json += ",\"" + escapeJSON(key) + "\":\""
+                    + escapeJSON(properties.get(key)) + "\"";
         }
 
-        json += "]}";
+        if (children.size() > 0) {
+            json += ",\"children\":[";
+            for (int i = 0; i < children.size(); i++) {
+                if (i > 0) {
+                    json += ",";
+                }
+                json += children.get(i).toJSON();
+            }
+            json += "]";
+        }
 
-        return json;
+        return json + "}";
+    }
+
+    // Escape string characters that have a special meaning in JSON.
+    private static String escapeJSON(String value) {
+        String escaped = "";
+        for (int i = 0; i < value.length(); i++) {
+            char c = value.charAt(i);
+            switch (c) {
+                case '"': escaped += "\\\""; break;
+                case '\\': escaped += "\\\\"; break;
+                case '\b': escaped += "\\b"; break;
+                case '\f': escaped += "\\f"; break;
+                case '\n': escaped += "\\n"; break;
+                case '\r': escaped += "\\r"; break;
+                case '\t': escaped += "\\t"; break;
+                default:
+                    if (c < 0x20) {
+                        escaped += String.format("\\u%04x", (int) c);
+                    } else {
+                        escaped += c;
+                    }
+            }
+        }
+        return escaped;
     }
 
     String getPropertyValue(String key) {
-        // TODO: Lookup property value.  Return an empty string if it isn't found.
-        return "";
+        return properties.getOrDefault(key, "");
     }
 
     void addProperty(String key, String val) {
-        // TODO: Add property to properties
+        properties.put(key, val);
     }
 
     public ArrayList<ModelPart> getChildren() {
         return children;
     }
-
 }
